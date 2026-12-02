@@ -5,7 +5,7 @@
 use std::collections::HashMap;
 use std::str::FromStr;
 
-use cached::SizedCache;
+use cached::LruCache;
 use cached::proc_macro::cached;
 
 use day11::*;
@@ -13,8 +13,8 @@ use day11::*;
 type Graph = HashMap<Node, Vec<Node>>;
 
 #[cached(
-    ty = "SizedCache<String, usize>",
-    create = "{ SizedCache::with_size(10000) }",
+    ty = "LruCache<String, usize>",
+    create = "{ LruCache::new(10000) }",
     convert = r#"{ format!("{}~{}", node.0, dst.0) }"#
 )]
 fn dfs(graph: &Graph, node: &Node, dst: &Node) -> usize {

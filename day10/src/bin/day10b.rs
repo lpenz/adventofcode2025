@@ -22,7 +22,7 @@ fn process(input: &str) -> Result<u64> {
                 .collect::<Vec<_>>();
             // Make sure button presses are all positive
             for p in &presses {
-                solver.assert(&p.ge(0))
+                solver.assert(p.ge(0))
             }
             // The master equation:
             for (it, t) in target.0.iter().enumerate() {
@@ -32,7 +32,7 @@ fn process(input: &str) -> Result<u64> {
                         line = line.add(&presses[ib]);
                     }
                 }
-                solver.assert(&line.eq(Int::from_u64(*t as u64)));
+                solver.assert(line.eq(Int::from_u64(*t as u64)));
             }
             // Put the total number of button presses in the solver too
             let sol = Int::new_const("solution");
@@ -40,7 +40,7 @@ fn process(input: &str) -> Result<u64> {
             for p in &presses {
                 solformula = solformula.add(p);
             }
-            solver.assert(&sol.eq(solformula));
+            solver.assert(sol.eq(solformula));
             // ...so that we minimize it
             solver.minimize(&sol);
             solver.check(&[]);

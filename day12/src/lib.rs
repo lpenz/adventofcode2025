@@ -89,8 +89,9 @@ pub mod parser {
         let shape = number::<usize>()
             .ignore_then(just(":\n"))
             .ignore_then(vecvec(".#").try_map(|v, span| {
-                Shape::try_from(v.clone())
-                    .map_err(|e| Rich::custom(span, eyre!("error parsing shape {:?}: {}", v, e)))
+                Shape::try_from(v.clone()).map_err(|e| {
+                    Rich::custom(span, format!("error parsing shape {:?}: {}", v, e))
+                })
             }))
             .then_ignore(just("\n"));
         let fits = just(" ").ignore_then(number());

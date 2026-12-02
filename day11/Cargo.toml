@@ -6,6 +6,6 @@ edition = "2024"
 [dependencies]
 aoc = { path = "../aoc" }
 color-eyre = "0.6.5"
-chumsky = "0.11.2"
-tinystr = "0.8.2"
-cached = "0.56.0"
+chumsky = "0.14.2"
+tinystr = "0.8.5"
+cached = "4.2.0"
