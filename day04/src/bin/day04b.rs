@@ -26,13 +26,10 @@ fn process(input: &str) -> Result<usize> {
         }
     }
     // Remove removable rolls, one by one
-    loop {
-        let Some(&remroll) = rolls
-            .iter()
-            .find(|pos| neighbors.get(pos).is_none_or(|n| *n < 4))
-        else {
-            break;
-        };
+    while let Some(&remroll) = rolls
+        .iter()
+        .find(|pos| neighbors.get(pos).is_none_or(|n| *n < 4))
+    {
         for dir in Dir::iter::<true>() {
             if let Ok(p) = remroll + dir
                 && let Some(e) = neighbors.get_mut(&p)

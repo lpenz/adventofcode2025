@@ -33,7 +33,7 @@ fn process(input: &str) -> Result<i64> {
         {
             if ca != cb {
                 // move all cb to ca
-                for (_, circuit) in circuits.iter_mut() {
+                for circuit in circuits.values_mut() {
                     if *circuit == cb {
                         *circuit = ca;
                     }

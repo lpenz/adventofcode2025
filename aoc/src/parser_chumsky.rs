@@ -64,7 +64,7 @@ pub fn digit1<'src>() -> impl Parser<'src, &'src str, u8, extra::Err<Rich<'src, 
         c.to_digit(10)
             .map(|d| d as u8)
             // Impossible error, mostly here as an example:
-            .ok_or_else(|| Rich::custom(span, eyre!("invalid digit")))
+            .ok_or_else(|| Rich::custom(span, "invalid digit".to_string()))
     })
 }
 
@@ -74,7 +74,9 @@ where
     <Num as std::str::FromStr>::Err: std::fmt::Display,
 {
     text::int(10).try_map(|s: &str, span| {
-        Num::from_str(s).map_err(|e| Rich::custom(span, eyre!("error parsing number {}: {}", s, e)))
+        Num::from_str(s).map_err(|e| {
+            Rich::custom(span, format!("error parsing number {}: {}", s, e))
+        })
     })
 }
 
@@ -86,8 +88,9 @@ where
     <E as std::convert::TryFrom<char>>::Error: std::fmt::Display,
 {
     one_of(chars).try_map(|c: char, span| {
-        E::try_from(c)
-            .map_err(|e| Rich::custom(span, eyre!("error parsing enum char {}: {}", c, e)))
+        E::try_from(c).map_err(|e| {
+            Rich::custom(span, format!("error parsing enum char {}: {}", c, e))
+        })
     })
 }
 
@@ -101,8 +104,12 @@ where
     <O as std::str::FromStr>::Err: std::fmt::Display,
     S: chumsky::span::Span,
 {
-    O::from_str(s.as_ref())
-        .map_err(|e| Rich::custom(span, eyre!("error parsing string {}: {}", s.as_ref(), e)))
+    O::from_str(s.as_ref()).map_err(|e| {
+        Rich::custom(
+            span,
+            format!("error parsing string {}: {}", s.as_ref(), e),
+        )
+    })
 }
 
 pub fn vecvec<'src, Cell>(

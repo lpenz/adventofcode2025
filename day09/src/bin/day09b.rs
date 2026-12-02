@@ -83,10 +83,7 @@ impl Polygon {
             .horizontals
             .iter()
             .any(|(l, r)| ymin < l.y && l.y < ymax && l.x <= xmax && xmax <= r.x);
-        if xmax_crosses_horizontal {
-            return false;
-        }
-        true
+        !xmax_crosses_horizontal
     }
 }
 

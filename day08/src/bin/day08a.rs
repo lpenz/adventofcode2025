@@ -29,7 +29,7 @@ fn process(maxconnections: usize, input: &str) -> Result<usize> {
         {
             if ca != cb {
                 // move all cb to ca
-                for (_, circuit) in circuits.iter_mut() {
+                for circuit in circuits.values_mut() {
                     if *circuit == cb {
                         *circuit = ca;
                     }
