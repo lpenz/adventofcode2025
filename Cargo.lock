@@ -272,7 +272,6 @@ version = "0.1.0"
 dependencies = [
  "aoc",
  "chumsky",
- "color-eyre",
 ]
 
 [[package]]
@@ -280,7 +279,6 @@ name = "day01"
 version = "0.1.0"
 dependencies = [
  "aoc",
- "ariadne",
  "chumsky",
  "color-eyre",
  "enumchar",
@@ -292,7 +290,6 @@ version = "0.1.0"
 dependencies = [
  "aoc",
  "chumsky",
- "color-eyre",
 ]
 
 [[package]]
@@ -301,7 +298,6 @@ version = "0.1.0"
 dependencies = [
  "aoc",
  "chumsky",
- "color-eyre",
 ]
 
 [[package]]
@@ -309,8 +305,6 @@ name = "day04"
 version = "0.1.0"
 dependencies = [
  "aoc",
- "chumsky",
- "color-eyre",
  "enumchar",
  "sqrid",
 ]
@@ -321,7 +315,6 @@ version = "0.1.0"
 dependencies = [
  "aoc",
  "chumsky",
- "color-eyre",
  "range-set",
 ]
 
@@ -330,7 +323,6 @@ name = "day06"
 version = "0.1.0"
 dependencies = [
  "aoc",
- "color-eyre",
  "nom",
 ]
 
@@ -339,7 +331,6 @@ name = "day07"
 version = "0.1.0"
 dependencies = [
  "aoc",
- "chumsky",
  "enumchar",
  "sqrid",
 ]
@@ -350,7 +341,6 @@ version = "0.1.0"
 dependencies = [
  "aoc",
  "chumsky",
- "color-eyre",
 ]
 
 [[package]]
@@ -359,7 +349,6 @@ version = "0.1.0"
 dependencies = [
  "aoc",
  "chumsky",
- "color-eyre",
 ]
 
 [[package]]
@@ -368,7 +357,6 @@ version = "0.1.0"
 dependencies = [
  "aoc",
  "chumsky",
- "color-eyre",
  "enumchar",
  "z3",
 ]
@@ -380,7 +368,6 @@ dependencies = [
  "aoc",
  "cached",
  "chumsky",
- "color-eyre",
  "tinystr",
 ]
 
@@ -390,7 +377,6 @@ version = "0.1.0"
 dependencies = [
  "aoc",
  "chumsky",
- "color-eyre",
  "enumchar",
  "sqrid",
 ]
